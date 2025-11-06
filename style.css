@@ -1,0 +1,228 @@
+/* ==============================================================
+   GLOBAL & TYPOGRAPHY
+   ============================================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { font-size: 100%; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #f0f4f8, #e2e8f0);
+    color: #1a202c;
+    line-height: 1.7;
+}
+
+/* ==============================================================
+   HEADER – Clean, Centered, Modern
+   ============================================================== */
+.header__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.profile-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #542fcf;
+    flex-shrink: 0;
+}
+.profile-photo img { width: 100%; height: 100%; 
+    object-fit: cover; }
+
+.header__info h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+.subtitle   { font-size: 1.1rem; opacity: .9; margin-bottom: .25rem; }
+.student-id { font-size: .9rem; opacity: .8; margin-bottom: 1rem; }
+
+.nav {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+.nav a {
+    color: #dd2a30;
+    text-decoration: none;
+    font-weight: 500;
+    padding: .4rem 0;
+    transition: color .3s, border .3s;
+}
+
+.nav a:hover {
+    color: #250e97;
+    border-bottom: 2px solid #080c0a;
+}
+
+/* ==============================================================
+   MAIN CONTAINER
+   ============================================================== */
+.main-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ==============================================================
+   SECTIONS – Clean White Cards
+   ============================================================== */
+.section {
+    background: #fad6b0;
+    margin-bottom: 2.5rem;
+    padding: 1.8rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    font-style: bold;
+    color: #482d31;
+    text-align: center;
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 70px;
+    height: 4px;
+    
+    background: #bb4848;
+    margin: 0.6rem auto 0;
+    border-radius: 2px;
+}
+
+/* ==============================================================
+   SCHOOLS GRID – 4 Cards, Responsive, Unique Colors
+   ============================================================== */
+.schools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    
+    justify-items: center;
+}
+
+.school-card {
+    background: #ffffff;
+    padding: 1.4rem;
+    border-radius: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 240px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.school-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+/* Unique Color per Card */
+.card-1 {
+    background: linear-gradient(135deg, #fff5f7, #fed7e2);
+    border-color: #f687b3;
+}
+.card-1 .year { color: #9c2542; }
+
+.card-2 {
+    background: linear-gradient(135deg, #fefce8, #fbbf24);
+    border-color: #f59e0b;
+}
+.card-2 .year { color: #92400e; }
+
+.card-3 {
+    background: linear-gradient(135deg, #ecfdf5, #a7f3d0);
+    border-color: #34d399;
+}
+.card-3 .year { color: #065f46; }
+
+.card-4 {
+    background: linear-gradient(135deg, #eef2ff, #c7d2fe);
+    border-color: #818cf8;
+}
+.card-4 .year { color: #4338ca; }
+
+.year {
+    display: block;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.school-name {
+    font-size: 0.95rem;
+    color: #0f1011;
+    font-style: bold;
+    font-weight: 500;
+}
+
+.school-name strong {
+    color: #1a202c;
+    font-weight: 600;
+    font-style: bold;
+}
+
+/* ==============================================================
+   LISTS – Clean Bullets
+   ============================================================== */
+.hobby-list,
+.work-list {
+    list-style: none;
+    padding-left: 0.3rem;
+}
+
+.hobby-list li,
+.work-list li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.98rem;
+    color: #2d3748;
+}
+
+.hobby-list li::before,
+.work-list li::before {
+    content: '✔';
+    position: absolute;
+    left: 0;
+    color: #48bb78;
+    font-weight: bold;
+}
+
+.work-list strong {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+/* ==============================================================
+   RESPONSIVE DESIGN
+   ============================================================== */
+@media (max-width: 768px) {
+    .header-container { gap: 0.8rem; }
+    .profile-photo { width: 90px; height: 90px; }
+    .nav { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .section { padding: 1.4rem; }
+    .school-card { max-width: 180px; padding: 1rem; }
+    .year { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+    .schools-grid { grid-template-columns: 1fr; }
+    .school-card { max-width: 100%; }
+}
